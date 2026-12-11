@@ -1,0 +1,20 @@
+# ChArUco calibration, one node per camera (/<cam>/calibration).
+# The board must match the PRINTED board: measure a square with a ruler after printing.
+/**/calibration:
+  ros__parameters:
+    extrinsics_file: /ws/config/extrinsics.yaml   # per station, survives image updates
+    frames: 20                 # good detections averaged per ~/calibrate
+    timeout: 10.0              # s
+    min_corners: 8
+    max_rms_px: 1.0
+    detect_scale: 2.0          # upscale before detecting: helps small or far boards (costs CPU)
+    live: false                # true: track the board every frame (launch files set this)
+    live_smoothing: 0.3        # weight of each new frame in live mode
+
+    board:
+      squares_x: 7             # A4 test board (charuco_A4_35mm.png)
+      squares_y: 5
+      square_length: 0.035     # m
+      marker_length: 0.026     # m
+      dictionary: DICT_4X4_50
+      world_offset: [0.0]      # [0.0] = world origin at the board centre, or [x, y, z] in board coords

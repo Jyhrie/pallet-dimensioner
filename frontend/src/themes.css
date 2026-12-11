@@ -1,0 +1,55 @@
+/* Dark (default) and light. Neutral greys, monochrome accent; colour only for status. */
+:root, [data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --bg-image: none;
+  --panel: #131315;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-blur: none;
+  --shadow: none;
+  --radius: 12px;
+  --text: #f4f4f5;
+  --muted: #8b8b93;
+  --accent: #f4f4f5;
+  --accent-text: #0a0a0b;
+  --ok: #22c55e;
+  --warn: #eab308;
+  --error: #ef4444;
+  --idle: #3f3f46;
+  --chip: #18181b;
+  --grid-cell: #1c1c1f;
+  --grid-section: #2e2e33;
+  --point-low: #38bdf8;
+  --point-high: #fafafa;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f4f5;
+  --bg-image: none;
+  --panel: #ffffff;
+  --panel-border: #e4e4e7;
+  --panel-blur: none;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --radius: 12px;
+  --text: #18181b;
+  --muted: #71717a;
+  --accent: #18181b;
+  --accent-text: #ffffff;
+  --ok: #16a34a;
+  --warn: #ca8a04;
+  --error: #dc2626;
+  --idle: #d4d4d8;
+  --chip: #ffffff;
+  --grid-cell: #e4e4e7;
+  --grid-section: #c4c4ca;
+  --point-low: #0284c7;
+  --point-high: #18181b;
+}
+
+/* Per-camera colours in the adjust view (both themes: they only need to differ). */
+:root {
+  --cam-0: #f97316;
+  --cam-1: #06b6d4;
+  --cam-2: #65a30d;
+}

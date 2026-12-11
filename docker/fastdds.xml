@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Fast DDS profile for the station: point clouds are 3-4 MB per message. The default 512 KB
+     shared-memory segment makes such messages fall back to fragmented UDP, where best-effort
+     subscribers (point clouds use sensor-data QoS) lose most frames once there is more than one.
+     Loaded through FASTRTPS_DEFAULT_PROFILES_FILE (docker/Dockerfile). -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <transport_descriptors>
+    <transport_descriptor>
+      <transport_id>shm_big</transport_id>
+      <type>SHM</type>
+      <segment_size>33554432</segment_size>     <!-- 32 MB: several full clouds in flight -->
+    </transport_descriptor>
+    <transport_descriptor>
+      <transport_id>udp_big</transport_id>
+      <type>UDPv4</type>
+      <sendBufferSize>4194304</sendBufferSize>   <!-- capped by net.core.wmem_max / rmem_max -->
+      <receiveBufferSize>4194304</receiveBufferSize>
+    </transport_descriptor>
+  </transport_descriptors>
+  <participant profile_name="station" is_default_profile="true">
+    <rtps>
+      <userTransports>
+        <transport_id>shm_big</transport_id>
+        <transport_id>udp_big</transport_id>
+      </userTransports>
+      <useBuiltinTransports>false</useBuiltinTransports>
+    </rtps>
+  </participant>
+</profiles>

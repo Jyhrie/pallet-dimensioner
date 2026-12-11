@@ -1,0 +1,4 @@
+# Return the next stable reading, or the latest one with status NOT_STABLE after the timeout.
+float32 timeout               # seconds; 0 = the dimensioner's default
+---
+Dimensions result

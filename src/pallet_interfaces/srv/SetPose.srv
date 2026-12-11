@@ -1,0 +1,11 @@
+# Set a camera's pose by hand: <camera>_link in world.
+float64 x
+float64 y
+float64 z              # m
+float64 roll
+float64 pitch
+float64 yaw            # rad, R = Rz(yaw) Ry(pitch) Rx(roll)
+bool save              # false: try it (TF only, until restart); true: also write extrinsics_file
+---
+bool success
+string message

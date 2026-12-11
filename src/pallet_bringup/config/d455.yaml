@@ -1,0 +1,26 @@
+# RealSense D455 settings (testing camera; production uses the Femto Mega).
+# Applies to every camera node started by d455.launch.py.
+/**:
+  ros__parameters:
+    publish_tf: true                 # driver's internal frames; our extrinsics node takes over later
+
+    depth_module:
+      depth_profile: 848x480x10      # D455's most accurate depth resolution; 10 fps = station rate
+                                     # (on USB 2.1, 848x480 only allows 5 or 10 fps)
+      infra_profile: 848x480x10      # IR must match depth: same sensor
+      visual_preset: 3               # High Accuracy
+      laser_power: 240.0             # steps of 30
+      emitter_enabled: 1
+
+    rgb_camera:
+      color_profile: 640x480x15
+
+    enable_infra1: true              # left IR image: same frame as depth, used for ChArUco later
+
+    pointcloud:
+      enable: true
+
+    temporal_filter:
+      enable: true                   # main fix for frame-to-frame jitter
+    spatial_filter:
+      enable: true

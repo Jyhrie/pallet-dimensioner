@@ -1,0 +1,8 @@
+# With the station empty: fit the floor on all cameras together and save it.
+---
+bool success
+string message
+float32 tilt_deg            # floor against the world xy plane
+float32 height              # m, floor height under the world origin
+string[] cameras
+float32[] camera_offset     # m, median height of each camera's own floor points above the fitted floor

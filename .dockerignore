@@ -1,0 +1,10 @@
+.git/
+build/
+install/
+log/
+.env
+config/
+boards/
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/

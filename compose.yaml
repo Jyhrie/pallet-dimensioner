@@ -1,0 +1,31 @@
+# Pallet dimensioner on the Jetson Orin
+#   docker compose up -d --build      # first run / after git pull
+#   docker compose logs -f
+#   docker compose exec dimensioner bash
+services:
+  dimensioner:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: deploy
+      args:
+        BASE_IMAGE: ros:jazzy-ros-base
+    image: pallet_dimensioner:local
+    network_mode: host          # DDS discovery, web UI (http://<orin-ip>:8080), Foxglove (ws://<orin-ip>:8765)
+    ipc: host                   # DDS shared memory for point clouds
+    init: true                  # reaps stopped processes, so a dead driver doesn't hold the camera
+    restart: unless-stopped
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+    # What to run, from .env next to this file (default: the real D455):
+    #   LAUNCH=sim.launch.py                 simulated 3-camera station (PC)
+    #   LAUNCH_ARGS="calibration:=truth"     e.g. serial_no:=123456789, foxglove:=false
+    command: ["bash", "-c", "exec ros2 launch pallet_bringup ${LAUNCH:-d455.launch.py} ${LAUNCH_ARGS:-}"]
+    volumes:
+      - /dev:/dev               # RealSense over USB; survives re-plugging
+      - ./config:/ws/config     # per-station files: extrinsics.yaml is written here by ~/calibrate
+    device_cgroup_rules:
+      - 'c 189:* rmw'           # raw USB (/dev/bus/usb): librealsense RSUSB backend
+      - 'c 81:* rmw'            # video4linux
+    cap_add:
+      - SYS_NICE

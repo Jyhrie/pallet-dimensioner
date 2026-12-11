@@ -1,0 +1,47 @@
+# Processing pipeline, shared by the sim and the real station.
+# World frame: origin on the floor at the pallet centre, +x along the forks, +z up.
+
+# One per camera: /<cam>/depth/image_raw -> /<cam>/points_prep
+/**/prep:
+  ros__parameters:
+    stride: 1                   # use every n-th pixel (2 = 4x fewer points)
+    temporal:
+      alpha: 0.2                # weight of each new depth frame (lower = less noise, slower)
+      jump: 0.1                 # m; bigger per-pixel changes restart the average (motion)
+    crop:                       # keep only the station (m, world)
+      min: [-1.5, -1.2, -0.2]
+      max: [1.5, 1.2, 2.6]
+    leaf_size: 0.02             # voxel edge (m)
+    min_points: 1
+    log_period: 10.0            # s between timing lines; 0 = quiet
+
+/dimensioner:
+  ros__parameters:
+    rate: 4.0                   # Hz
+    max_age: 1.0                # s; older camera data = camera missing
+    floor_file: /ws/config/floor.yaml
+    floor:
+      below: 0.3                # fit the floor on points lower than this (m)
+      threshold: 0.04           # RANSAC inlier distance (m)
+      refit_period: 10.0        # s, only without a saved floor
+    orientation: forks          # forks: L along x | min_area: smallest rotated box
+    zone:                       # where the load can be, on the floor (m)
+      min: [-1.0, -0.8]
+      max: [1.0, 0.8]
+    min_height: 0.08            # ignore points lower than this (floor noise)
+    cell: 0.02                  # occupancy grid for finding the load (m)
+    min_cell_points: 1
+    min_area: 0.1               # smallest load footprint (m^2)
+    edge_percentile: 0.0        # > 0 trims stray points, but also thin real parts (pallet lip)
+    height_percentile: 98.0     # robust top of the load
+    smoothing:
+      window: 1.5               # s of readings in the median
+      tol: 0.01                 # m; stable when the median moves less than this...
+      stable_time: 1.0          # ...for this long (s)
+    measure_timeout: 5.0        # s, default wait for ~/measure
+
+/health:
+  ros__parameters:
+    expected_rate: 5.0          # Hz per camera
+    warn_below: 0.6             # WARN under this fraction of expected_rate
+    stale_after: 1.0            # s without data -> ERROR

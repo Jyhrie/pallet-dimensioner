@@ -1,0 +1,66 @@
+# Simulated station: three ToF cameras as in the concept spec (left, right, overhead).
+# One pallet_sim/sim_camera node per camera: /cam_left/sim, /cam_right/sim, /cam_top/sim (sim.launch.py).
+# Sim world: origin on the floor at the pallet footprint centre, +x along the forks towards the
+# tips, +y left, +z up. (Spec frame origin is at the fork heel = sim x - 0.6 m.)
+
+# Board: applies to the sim cameras AND the calibration nodes, so they always match.
+/**:
+  ros__parameters:
+    board:                       # station board (charuco_station_200mm.png): 1.0 x 0.8 m
+      squares_x: 5
+      squares_y: 4
+      square_length: 0.20
+      marker_length: 0.15
+      dictionary: DICT_5X5_100
+
+# Shared by every simulated camera (any node named `sim`).
+# scene: set by sim.launch.py (scene:=..., default from calibration:=). Live changes go to each
+# camera node, e.g.  ros2 param set /cam_left/sim scene pallet   (see the README for all three)
+/**/sim:
+  ros__parameters:
+    rate: 5.0                    # Hz per camera (~250k points each)
+    depth_noise: [0.025, 0.0]    # sigma = a + b*z^2 (m). 25 mm flat: almost all points within +-7 cm
+                                 # (a real Femto is ~[0.001, 0.0015])
+    ir_noise: 2.0
+
+    pallet:
+      size: [1.2, 0.8, 0.144]    # EUR pallet
+    load:
+      size: [1.1, 0.75, 1.2]     # carton stack on top
+      offset: [0.0, 0.0]         # shift on the pallet (m); push past the edge to test overhang
+      yaw_deg: 0.0
+    floor:
+      tilt_deg: [1.2, -0.8]      # [roll about x, pitch about y]: real floors aren't level (~0.5-2 deg).
+                                 # Tilts the floor and everything on it; cameras and `world` stay put.
+    obstacles:                   # random boxes on the floor (never on the pallet; not in calibration)
+      count: 12
+      seed: 1                    # change on every camera for a new layout
+      area: [2.0, 1.6]           # |x|, |y| limits (m)
+
+# Femto Mega WFOV 2x2 binned: 512x512, 120 deg. Side arms ~0.7 m beside the pallet, ~1.45 m up,
+# aimed inwards and ~25 deg down.
+/cam_left/sim:
+  ros__parameters:
+    resolution: [512, 512]
+    hfov_deg: 120.0
+    position: [0.0, 1.1, 1.45]
+    look_at: [0.0, 0.0, 0.9]
+    range: [0.25, 2.88]
+
+/cam_right/sim:
+  ros__parameters:
+    resolution: [512, 512]
+    hfov_deg: 120.0
+    position: [0.0, -1.1, 1.45]
+    look_at: [0.0, 0.0, 0.9]
+    range: [0.25, 2.88]
+
+# Femto Mega NFOV unbinned: 640x576, 75 deg. On the boom tip 0.2 m past the load front,
+# 2.84 m up (mast at 3.0 m), tilted back 25 deg towards the mast.
+/cam_top/sim:
+  ros__parameters:
+    resolution: [640, 576]
+    hfov_deg: 75.0
+    position: [0.8, 0.0, 2.84]
+    look_at: [-0.26, 0.0, 0.57]
+    range: [0.5, 3.86]

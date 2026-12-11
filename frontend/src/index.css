@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+@import './themes.css';
+
+/* Theme colours as Tailwind names: bg-panel, text-muted, bg-accent, text-ok, ... */
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-canvas: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--panel-border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--accent-text);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-error: var(--error);
+  --color-idle: var(--idle);
+  --color-chip: var(--chip);
+}
+
+@layer base {
+  html {
+    color: var(--text);
+    background: var(--bg) var(--bg-image) fixed;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+}
+
+/* The surfaces every theme styles differently (radius, shadow, glass blur). */
+@utility card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--panel-blur);
+}
+
+@utility pill {
+  background: var(--chip);
+  border: 1px solid var(--panel-border);
+  border-radius: 9999px;
+  backdrop-filter: var(--panel-blur);
+}

@@ -1,0 +1,9 @@
+# Web gateway: REST + WebSocket for the operator UI and other systems.
+/gateway:
+  ros__parameters:
+    port: 8080
+    frontend_dir: /ws/frontend  # built React app; served at /
+    history: 50                 # captures kept in memory for GET /api/history
+    cloud_rate: 2.0             # Hz of point cloud frames on /ws/cloud
+    cloud_max_points: 30000
+    webhook_url: ''             # POST every capture here (JSON); '' = off
